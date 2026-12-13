@@ -4,10 +4,10 @@ go 1.26.0
 
 require (
 	github.com/charmbracelet/huh v1.0.1
-	github.com/lispyclouds/climate v0.0.0-20261208195135-39eea49a1287
-	github.com/pb33f/libopenapi v0.45.2
+	github.com/lispyclouds/climate v0.0.0-20261212195057-2e77a6ce816b
+	github.com/pb33f/libopenapi v0.45.3
 	github.com/spf13/viper v1.21.0
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.15.0
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
@@ -39,7 +39,7 @@ require (
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/mattn/go-localereader v0.0.1 // indirect
-	github.com/mattn/go-runewidth v0.0.32 // indirect
+	github.com/mattn/go-runewidth v0.0.33 // indirect
 	github.com/mitchellh/hashstructure/v2 v2.0.2 // indirect
 	github.com/muesli/ansi v0.0.0-20230316100256-276c6243b2f6 // indirect
 	github.com/muesli/cancelreader v0.2.2 // indirect
