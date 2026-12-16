@@ -4,10 +4,10 @@ go 1.26.0
 
 require (
 	github.com/charmbracelet/huh v1.0.1
-	github.com/lispyclouds/climate v0.0.0-20261212195057-2e77a6ce816b
-	github.com/pb33f/libopenapi v0.45.3
+	github.com/lispyclouds/climate v0.0.0-20261215083113-fc855ba45313
+	github.com/pb33f/libopenapi v0.45.5
 	github.com/spf13/viper v1.21.0
-	github.com/urfave/cli/v3 v3.15.0
+	github.com/urfave/cli/v3 v3.15.2
 	go.yaml.in/yaml/v4 v4.0.0
 )
 
@@ -15,13 +15,13 @@ require (
 	github.com/atotto/clipboard v0.1.4 // indirect
 	github.com/aymanbagabas/go-osc52/v2 v2.0.1 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
-	github.com/buger/jsonparser v1.6.1 // indirect
+	github.com/buger/jsonparser v1.7.0 // indirect
 	github.com/catppuccin/go v0.3.0 // indirect
 	github.com/charmbracelet/bubbles v1.0.1 // indirect
 	github.com/charmbracelet/bubbletea v1.3.11 // indirect
 	github.com/charmbracelet/colorprofile v0.4.3 // indirect
 	github.com/charmbracelet/lipgloss v1.1.1 // indirect
-	github.com/charmbracelet/x/ansi v0.12.0 // indirect
+	github.com/charmbracelet/x/ansi v0.12.1 // indirect
 	github.com/charmbracelet/x/cellbuf v0.0.15 // indirect
 	github.com/charmbracelet/x/conpty v0.2.0 // indirect
 	github.com/charmbracelet/x/exp/golden v0.0.0-20260109001716-2fbdffcb221f // indirect
