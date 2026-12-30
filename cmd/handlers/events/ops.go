@@ -1,51 +1,57 @@
 package events
 
 import (
-	"bufio"
+	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"log/slog"
 	"os"
 	"os/signal"
+	"syscall"
 
 	"github.com/bob-cd/wendy/pkg"
 	"github.com/lispyclouds/climate"
 	"github.com/urfave/cli/v3"
 )
 
-func EventsHandler(_ *cli.Command, _ []string, data climate.HandlerData) error {
-	res, err := pkg.Get(pkg.FullUrl(data.Path))
-	if err != nil {
-		return err
-	}
-
-	c := make(chan os.Signal, 1)
-	signal.Notify(c, os.Interrupt)
-	go func() {
-		<-c
-		res.Close()
-		os.Exit(0)
-	}()
-
-	rdr := bufio.NewReader(res)
-	event := pkg.Event{}
+func streamEvents(ctx context.Context, r io.Reader, out io.Writer) error {
+	rdr := pkg.NewSSEReader(r)
 
 	for {
-		bytes, err := rdr.ReadBytes('\n')
+		msg, err := rdr.Next()
 		if err != nil {
+			if ctx.Err() != nil || errors.Is(err, io.EOF) {
+				return nil
+			}
 			return err
 		}
 
-		if len(bytes) <= 1 {
+		var event pkg.Event
+		if err = json.Unmarshal([]byte(msg.Data), &event); err != nil {
+			slog.Warn("Unexpected event format", "event", msg.Data)
 			continue
 		}
 
-		// start from 6 to drop "data: "
-		if err = json.Unmarshal(bytes[6:], &event); err != nil {
-			slog.Warn("Unexpected event format", "event", string(bytes))
-			continue
+		if _, err = fmt.Fprintf(out, "%+v\n", event); err != nil {
+			return err
 		}
-
-		fmt.Printf("%+v\n", event)
 	}
+}
+
+func EventsHandler(_ *cli.Command, _ []string, data climate.HandlerData) error {
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	res, err := pkg.GetContext(ctx, pkg.FullUrl(data.Path))
+	if err != nil {
+		if ctx.Err() != nil {
+			return nil
+		}
+		return err
+	}
+	defer res.Close()
+
+	return streamEvents(ctx, res, os.Stdout)
 }

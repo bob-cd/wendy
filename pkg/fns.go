@@ -1,6 +1,7 @@
 package pkg
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -38,6 +39,7 @@ func FullUrl(path string) string {
 func checkStatus(res *http.Response) error {
 	if status := res.StatusCode; status >= 400 {
 		b, _ := io.ReadAll(res.Body)
+		res.Body.Close()
 		return fmt.Errorf("Invalid call: %s Status: %d", string(b), status)
 	}
 
@@ -45,7 +47,16 @@ func checkStatus(res *http.Response) error {
 }
 
 func Get(url string) (io.ReadCloser, error) {
-	res, err := http.Get(url)
+	return GetContext(context.Background(), url)
+}
+
+func GetContext(ctx context.Context, url string) (io.ReadCloser, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	res, err := http.DefaultClient.Do(req)
 	if err != nil {
 		return nil, err
 	}
